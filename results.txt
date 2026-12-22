@@ -1,0 +1,32 @@
+
+== 1. Joining ==
+not allowlisted: peers = 0 block = 0
+reload node0: Success
+reload node1: Success
+reload node2: Success
+reload node3: Success
+allowlisted: peers = 4 block 2 hash matches = True
+
+== 2. Sending ==
+allowlisted: mined in block 14 status 1
+outsider via node1: {'code': -32007, 'message': 'Sender account not authorized to send transactions'}
+outsider via node2: {'code': -32007, 'message': 'Sender account not authorized to send transactions'}
+
+== 3. Reading ==
+node3: 0x440b010282d6775478E835BFA74C303CFdA1ca63 -> 0xf997E160F923e321bD59151F29F61570233DBf2D value 1000 input PAYMENT NOTE: invoice 42, test data
+  balances: [999999999999999000, 1000000000000000000, 1000]
+node4: 0x440b010282d6775478E835BFA74C303CFdA1ca63 -> 0xf997E160F923e321bD59151F29F61570233DBf2D value 1000 input PAYMENT NOTE: invoice 42, test data
+  balances: [999999999999999000, 1000000000000000000, 1000]
+
+== 4. Privacy tooling ==
+--privacy-enabled -> exit 2 | Unknown option: '--privacy-enabled'
+--permissions-accounts-contract-enabled -> exit 2 | Unknown option: '--permissions-accounts-contract-enabled'
+--rpc-http-api=PRIV -> exit 2 | Invalid value for option '--rpc-http-api': invalid entries found [PRIV]
+--rpc-http-api=EEA -> exit 2 | Invalid value for option '--rpc-http-api': invalid entries found [EEA]
+
+== 5. Where is the account rule enforced? ==
+submit to node3: 0x08bf5eb27d616a1f661a6a4bb2279c8160664d6fc3736c023320380148fd2000
+included in block 32 | proposer is unrestricted node3 = True
+  node0 accepted same block: True
+  node1 accepted same block: True
+  node2 accepted same block: True
